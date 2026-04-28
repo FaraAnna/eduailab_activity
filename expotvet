@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>EduAiLab — MARA EduTech Expo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --surface: #fffdf7;
+  --card: #ffffff;
+  --ink: #1a1208;
+  --ink2: #4a3f28;
+  --muted: #9a8f7a;
+  --accent: #e8541a;
+  --accent2: #2a7a4b;
+  --accent3: #1a4fa8;
+  --accent4: #8b35c4;
+  --yellow: #f5c842;
+  --border: rgba(26,18,8,0.1);
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(26,18,8,0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- NOISE TEXTURE ---- */
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:999;
+  opacity:0.5;
+}
+
+/* ---- SPLASH SCREEN ---- */
+#splash {
+  position:fixed; inset:0;
+  background: var(--accent);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  z-index:1000;
+  transition: opacity 0.6s, transform 0.6s;
+  gap: 16px;
+}
+#splash.hide { opacity:0; transform:scale(1.05); pointer-events:none; }
+.splash-logo {
+  font-family:'Caveat', cursive;
+  font-size: clamp(52px, 15vw, 80px);
+  color: #fff;
+  line-height:1;
+  text-align:center;
+}
+.splash-sub {
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.splash-btn {
+  margin-top: 20px;
+  background: #fff;
+  color: var(--accent);
+  border: none;
+  border-radius: 50px;
+  padding: 14px 36px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  transition: transform 0.15s;
+}
+.splash-btn:hover { transform: scale(1.04); }
+
+/* ---- HEADER ---- */
+header {
+  position: sticky; top:0; z-index:100;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex; align-items:center; justify-content:space-between;
+}
+.header-logo {
+  font-family:'Caveat', cursive;
+  font-size: 28px;
+  color: var(--accent);
+  font-weight: 700;
+  line-height:1;
+}
+.header-badge {
+  background: var(--accent);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+/* ---- NAV TABS ---- */
+.nav-tabs {
+  display:flex;
+  gap:6px;
+  padding: 16px 16px 0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-tabs::-webkit-scrollbar { display:none; }
+.tab-btn {
+  flex-shrink:0;
+  padding: 10px 18px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--ink2);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor:pointer;
+  transition: all 0.2s;
+  white-space:nowrap;
+}
+.tab-btn.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.tab-btn:not(.active):hover {
+  border-color: var(--ink2);
+  color: var(--ink);
+}
+
+/* ---- MAIN CONTENT ---- */
+main { padding: 20px 16px 100px; max-width: 680px; margin:0 auto; }
+
+.section { display:none; animation: fadeIn 0.3s ease; }
+.section.active { display:block; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+/* ---- HOME ---- */
+.hero-card {
+  background: var(--accent);
+  border-radius: 24px;
+  padding: 32px 24px;
+  color: #fff;
+  margin-bottom: 20px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-card::before {
+  content:'✦';
+  position:absolute;
+  right:-10px; top:-20px;
+  font-size:120px;
+  opacity:0.08;
+  line-height:1;
+}
+.hero-card h1 {
+  font-family:'Caveat',cursive;
+  font-size: clamp(34px, 9vw, 48px);
+  line-height:1.1;
+  margin-bottom:10px;
+}
+.hero-card p { font-size:14px; opacity:0.9; line-height:1.6; margin-bottom:20px; }
+.hero-cta {
+  display:inline-flex; align-items:center; gap:8px;
+  background:#fff; color:var(--accent);
+  border-radius:50px; padding:12px 22px;
+  font-size:14px; font-weight:700;
+  cursor:pointer; border:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  transition: transform 0.15s;
+}
+.hero-cta:hover { transform:scale(1.03); }
+
+.tool-grid {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+  margin-bottom:20px;
+}
+.tool-tile {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  padding: 20px 16px;
+  cursor:pointer;
+  transition: all 0.2s;
+  text-align:center;
+}
+.tool-tile:hover { transform:translateY(-3px); box-shadow:var(--shadow); border-color:currentColor; }
+.tool-tile .t-icon { font-size:36px; margin-bottom:8px; }
+.tool-tile h3 { font-size:14px; font-weight:700; margin-bottom:4px; }
+.tool-tile p { font-size:12px; color:var(--muted); line-height:1.4; }
+.tile-chatgpt { color: var(--accent2); }
+.tile-canva { color: var(--accent4); }
+.tile-notebook { color: var(--accent3); }
+.tile-gemini { color: var(--accent); }
+
+/* ---- GUIDE SECTION ---- */
+.tool-selector {
+  display:flex; gap:8px; overflow-x:auto;
+  scrollbar-width:none; padding-bottom:4px;
+  margin-bottom:20px;
+}
+.tool-selector::-webkit-scrollbar { display:none; }
+.tool-chip {
+  flex-shrink:0;
+  padding:8px 16px;
+  border-radius:50px;
+  border:1.5px solid var(--border);
+  background: var(--card);
+  font-size:13px; font-weight:600;
+  cursor:pointer; transition: all 0.2s;
+  display:flex; align-items:center; gap:6px;
+  white-space:nowrap;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.tool-chip.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+.guide-content { display:none; }
+.guide-content.active { display:block; animation: fadeIn 0.3s ease; }
+
+.guide-header {
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom:16px;
+  color:#fff;
+}
+.guide-header h2 { font-size:22px; font-weight:800; margin-bottom:6px; }
+.guide-header p { font-size:13px; opacity:0.9; line-height:1.5; }
+
+.steps-list { display:flex; flex-direction:column; gap:12px; margin-bottom:20px; }
+.step-item {
+  background: var(--card);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  display:flex; gap:14px; align-items:flex-start;
+}
+.step-num-badge {
+  width:32px; height:32px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800; flex-shrink:0;
+  color:#fff;
+}
+.step-item h4 { font-size:14px; font-weight:700; margin-bottom:4px; }
+.step-item p { font-size:13px; color:var(--ink2); line-height:1.5; }
+
+.prompt-examples { margin-bottom:20px; }
+.prompt-examples h3 {
+  font-size:14px; font-weight:700; margin-bottom:10px;
+  display:flex; align-items:center; gap:6px;
+}
+.prompt-card {
+  background: var(--card);
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-bottom:8px;
+  cursor:pointer;
+  transition: all 0.2s;
+  position:relative;
+}
+.prompt-card:hover { border-color:var(--accent); transform:translateX(4px); }
+.prompt-card .audience-tag {
+  font-size:10px; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; margin-bottom:6px;
+  opacity:0.7;
+  display:block;
+}
+.prompt-card .prompt-text { font-size:13px; line-height:1.5; color:var(--ink); }
+.prompt-card .use-btn {
+  position:absolute; right:12px; top:50%; transform:translateY(-50%);
+  background:var(--accent); color:#fff;
+  border:none; border-radius:8px;
+  padding:6px 12px; font-size:12px; font-weight:700;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  cursor:pointer; opacity:0;
+  transition: opacity 0.2s;
+}
+.prompt-card:hover .use-btn { opacity:1; }
+
+/* ---- CUBA SENDIRI ---- */
+.cuba-intro {
+  background: var(--card);
+  border:1.5px solid var(--border);
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:16px;
+  text-align:center;
+}
+.cuba-intro h2 { font-size:20px; font-weight:800; margin-bottom:6px; }
+.cuba-intro p { font-size:13px; color:var(--muted); line-height:1.5; }
+
+.persona-row {
+  display:flex; gap:8px; overflow-x:auto;
+  scrollbar-width:none; margin-bottom:16px;
+}
+.persona-row::-webkit-scrollbar { display:none; }
+.persona-btn {
+  flex-shrink:0; padding:8px 14px;
+  border-radius:50px; border:1.5px solid var(--border);
+  background:var(--card); font-size:12px; font-weight:600;
+  cursor:pointer; transition:all 0.2s;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  display:flex; align-items:center; gap:5px;
+}
+.persona-btn.active { background:var(--yellow); border-color:var(--yellow); color:var(--ink); }
+
+.suggested-prompts {
+  background:var(--card); border:1.5px solid var(--border);
+  border-radius:14px; padding:14px; margin-bottom:16px;
+}
+.suggested-prompts h4 { font-size:12px; font-weight:700; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; }
+.sugg-chip {
+  display:inline-block; margin:4px 4px 4px 0;
+  padding:7px 12px; border-radius:50px;
+  background:var(--bg); border:1.5px solid var(--border);
+  font-size:12px; font-weight:600; cursor:pointer;
+  transition:all 0.2s; font-family:'Plus Jakarta Sans',sans-serif;
+}
+.sugg-chip:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+.chat-box {
+  background:var(--card); border:1.5px solid var(--border);
+  border-radius:20px; overflow:hidden; margin-bottom:16px;
+}
+.chat-messages {
+  min-height:200px; max-height: 360px;
+  overflow-y:auto; padding:16px;
+  display:flex; flex-direction:column; gap:12px;
+}
+.msg {
+  max-width:85%; padding:12px 16px;
+  border-radius:16px; font-size:14px; line-height:1.6;
+  animation: fadeIn 0.3s ease;
+}
+.msg.user {
+  background:var(--ink); color:#fff;
+  align-self:flex-end;
+  border-bottom-right-radius:4px;
+}
+.msg.ai {
+  background:var(--bg); color:var(--ink);
+  align-self:flex-start;
+  border-bottom-left-radius:4px;
+  border:1.5px solid var(--border);
+}
+.msg.ai .ai-label {
+  font-size:11px; font-weight:700; color:var(--accent);
+  letter-spacing:1px; text-transform:uppercase;
+  display:block; margin-bottom:6px;
+}
+.typing-indicator { display:flex; gap:4px; align-items:center; padding:4px 0; }
+.typing-dot {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--muted); animation: bounce 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay:0.2s; }
+.typing-dot:nth-child(3) { animation-delay:0.4s; }
+@keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+.chat-input-row {
+  display:flex; gap:8px;
+  padding:12px; border-top:1.5px solid var(--border);
+  background:var(--surface);
+}
+.chat-input {
+  flex:1; border:1.5px solid var(--border);
+  border-radius:12px; padding:12px 14px;
+  font-size:14px; font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--card); color:var(--ink);
+  resize:none; outline:none; transition:border-color 0.2s;
+  max-height:100px;
+}
+.chat-input:focus { border-color:var(--accent); }
+.send-btn {
+  width:44px; height:44px; border-radius:12px;
+  background:var(--accent); color:#fff; border:none;
+  font-size:20px; cursor:pointer; flex-shrink:0;
+  transition:transform 0.15s; display:flex;
+  align-items:center; justify-content:center;
+}
+.send-btn:hover { transform:scale(1.08); }
+.send-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+.clear-btn {
+  width:100%; padding:12px;
+  background:transparent; border:1.5px solid var(--border);
+  border-radius:12px; font-size:13px; font-weight:600;
+  color:var(--muted); cursor:pointer; transition:all 0.2s;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.clear-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+/* ---- TENTANG ---- */
+.about-section { display:flex; flex-direction:column; gap:14px; }
+.about-card {
+  background:var(--card); border:1.5px solid var(--border);
+  border-radius:16px; padding:20px;
+}
+.about-card h3 { font-size:16px; font-weight:800; margin-bottom:10px;
+  display:flex; align-items:center; gap:8px; }
+.about-card p,
+.about-card li { font-size:13px; color:var(--ink2); line-height:1.7; }
+.about-card ul { padding-left:20px; }
+.about-card li { margin-bottom:4px; }
+.expo-info {
+  background:var(--accent); color:#fff;
+  border-radius:16px; padding:20px;
+}
+.expo-info h3 { font-size:16px; font-weight:800; margin-bottom:10px; }
+.expo-info p { font-size:13px; opacity:0.9; line-height:1.7; }
+.info-row { display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; }
+.info-row .icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+
+/* ---- BOTTOM NAV ---- */
+.bottom-nav {
+  position:fixed; bottom:0; left:0; right:0;
+  background:rgba(255,253,247,0.96);
+  backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);
+  display:flex; padding:8px 0 max(8px, env(safe-area-inset-bottom));
+  z-index:100;
+}
+.nav-item {
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; gap:3px; padding:4px 0;
+  cursor:pointer; transition:all 0.2s;
+  border:none; background:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.nav-item .nav-icon { font-size:22px; transition:transform 0.2s; }
+.nav-item .nav-label { font-size:10px; font-weight:600; color:var(--muted); transition:color 0.2s; }
+.nav-item.active .nav-label { color:var(--accent); }
+.nav-item.active .nav-icon { transform:scale(1.15); }
+
+/* ---- RESPONSIVE ---- */
+@media (min-width: 600px) {
+  main { padding: 24px 24px 100px; }
+  .tool-grid { grid-template-columns:repeat(4,1fr); }
+  .chat-messages { max-height:440px; }
+}
+
+/* ---- ERROR STATE ---- */
+.error-msg {
+  background:#fff0ee; border:1.5px solid #ffc9c0;
+  border-radius:12px; padding:12px 14px;
+  font-size:13px; color:#c0392b;
+  margin-top:8px; display:none;
+}
+.error-msg.show { display:block; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">EduAiLab ✦</div>
+  <div class="splash-sub">MARA EduTech Expo 2026</div>
+  <button class="splash-btn" onclick="hideSplash()">Mula Jelajah →</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo">EduAiLab ✦</div>
+  <div class="header-badge">Booth Zon Gaming</div>
+</header>
+
+<!-- NAV TABS (desktop helper) -->
+<div class="nav-tabs" id="navTabs" style="display:none">
+  <button class="tab-btn active" onclick="showSection('home',this)">🏠 Utama</button>
+  <button class="tab-btn" onclick="showSection('guide',this)">📖 Panduan</button>
+  <button class="tab-btn" onclick="showSection('cuba',this)">⚡ Cuba AI</button>
+  <button class="tab-btn" onclick="showSection('tentang',this)">ℹ️ Tentang</button>
+</div>
+
+<main>
+
+  <!-- ===== HOME ===== -->
+  <div id="home" class="section active">
+    <div class="hero-card">
+      <h1>Selamat Datang ke EduAiLab! 🎉</h1>
+      <p>Jelajahi dunia AI bersama kami. Pilih alat AI yang anda nak terokai, ikuti panduan langkah demi langkah, atau terus cuba sendiri!</p>
+      <button class="hero-cta" onclick="showSection('cuba', null)">⚡ Cuba AI Sekarang</button>
+    </div>
+
+    <p style="font-size:13px; font-weight:700; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">4 Alat AI Yang Akan Kita Terokai</p>
+    <div class="tool-grid">
+      <div class="tool-tile tile-chatgpt" onclick="goToGuide('chatgpt')">
+        <div class="t-icon">🤖</div>
+        <h3>ChatGPT</h3>
+        <p>Jana teks, idea & kandungan</p>
+      </div>
+      <div class="tool-tile tile-gemini" onclick="goToGuide('gemini')">
+        <div class="t-icon">✨</div>
+        <h3>Gemini</h3>
+        <p>Jana muzik, game & kandungan kreatif</p>
+      </div>
+      <div class="tool-tile tile-canva" onclick="goToGuide('canva')">
+        <div class="t-icon">🎨</div>
+        <h3>Canva AI</h3>
+        <p>Reka poster, video & grafik</p>
+      </div>
+      <div class="tool-tile tile-notebook" onclick="goToGuide('notebooklm')">
+        <div class="t-icon">📓</div>
+        <h3>NotebookLM</h3>
+        <p>PDF jadi podcast & kuiz</p>
+      </div>
+    </div>
+
+    <div style="background:var(--yellow); border-radius:16px; padding:18px; display:flex; gap:12px; align-items:flex-start;">
+      <div style="font-size:28px;">💡</div>
+      <div>
+        <div style="font-size:14px; font-weight:800; margin-bottom:4px;">Tips untuk anda</div>
+        <div style="font-size:13px; line-height:1.6; color:var(--ink2);">Pergi ke tab <strong>Cuba AI</strong> untuk bercakap terus dengan AI! Guna tab <strong>Panduan</strong> kalau nak tahu cara guna setiap alat AI.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GUIDE ===== -->
+  <div id="guide" class="section">
+    <div style="margin-bottom:16px;">
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:6px;">📖 Panduan Alat AI</h2>
+      <p style="font-size:13px; color:var(--muted);">Pilih alat yang anda nak pelajari</p>
+    </div>
+
+    <div class="tool-selector">
+      <button class="tool-chip active" onclick="showGuide('chatgpt',this)">🤖 ChatGPT</button>
+      <button class="tool-chip" onclick="showGuide('gemini',this)">✨ Gemini</button>
+      <button class="tool-chip" onclick="showGuide('canva',this)">🎨 Canva AI</button>
+      <button class="tool-chip" onclick="showGuide('notebooklm',this)">📓 NotebookLM</button>
+    </div>
+
+    <!-- ChatGPT Guide -->
+    <div id="guide-chatgpt" class="guide-content active">
+      <div class="guide-header" style="background:linear-gradient(135deg,#2a7a4b,#1a5c38)">
+        <h2>🤖 ChatGPT</h2>
+        <p>Pembantu AI yang boleh menjana teks, rancangan, nota, idea, dan pelbagai kandungan untuk pendidikan.</p>
+      </div>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent2)">1</div>
+          <div><h4>Pergi ke chatgpt.com</h4><p>Buka pelayar (browser) dan taip <strong>chatgpt.com</strong>. Anda boleh guna tanpa akaun (had tertentu) atau daftar percuma.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent2)">2</div>
+          <div><h4>Taip arahan (prompt) anda</h4><p>Di kotak mesej, taip apa yang anda mahu. Makin spesifik arahan anda, makin baik hasilnya.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent2)">3</div>
+          <div><h4>Baca & ubah suai</h4><p>Kalau jawapan kurang tepat, tambah arahan seperti <em>"dalam Bahasa Melayu"</em> atau <em>"ringkaskan"</em> atau <em>"buat lebih mudah"</em>.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent2)">4</div>
+          <div><h4>Salin & guna</h4><p>Salin output untuk digunakan dalam Word, WhatsApp, email, atau mana-mana platform lain.</p></div>
+        </div>
+      </div>
+      <div class="prompt-examples">
+        <h3>💬 Cuba Prompt Ini <span style="font-size:11px;color:var(--muted);font-weight:500">(ketik untuk salin)</span></h3>
+        <div class="prompt-card" onclick="copyPrompt(this)">
+          <span class="audience-tag" style="color:var(--accent2)">👩‍🏫 Untuk Pendidik</span>
+          <div class="prompt-text">Saya seorang cikgu Matematik Tingkatan 4. Buat rancangan pengajaran harian untuk topik "Fungsi" yang menarik dan sesuai untuk pelajar zaman sekarang.</div>
+          <button class="use-btn">Guna →</button>
+        </div>
+        <div class="prompt-card" onclick="copyPrompt(this)">
+          <span class="audience-tag" style="color:var(--accent2)">🎓 Untuk Pelajar</span>
+          <div class="prompt-text">Terangkan kepada saya apa itu kursus Kejuruteraan Elektrik dalam bahasa yang mudah faham, macam cakap dengan kawan.</div>
+          <button class="use-btn">Guna →</button>
+        </div>
+        <div class="prompt-card" onclick="copyPrompt(this)">
+          <span class="audience-tag" style="color:var(--accent2)">👩‍👦 Untuk Ibu Bapa</span>
+          <div class="prompt-text">Senaraikan 5 kelebihan kursus TVET berbanding pengajian universiti biasa, untuk saya terangkan kepada anak saya.</div>
+          <button class="use-btn">Guna →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gemini Guide -->
+    <div id="guide-gemini" class="guide-content">
+      <div class="guide-header" style="background:linear-gradient(135deg,#e8541a,#c0392b)">
+        <h2>✨ Gemini</h2>
+        <p>AI Google yang boleh menjana lirik lagu, muzik, kandungan kreatif, dan banyak lagi — terus dari Google.</p>
+      </div>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent)">1</div>
+          <div><h4>Pergi ke gemini.google.com</h4><p>Log masuk dengan akaun Google anda. Gemini percuma untuk digunakan dengan akaun Google biasa.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent)">2</div>
+          <div><h4>Cuba fungsi kreatif</h4><p>Gemini hebat untuk buat lirik lagu, cerita pendek, skrip video, dan idea kreatif yang luar biasa.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent)">3</div>
+          <div><h4>Guna Gems (opsyen)</h4><p>Cipta "Gem" — AI peribadi untuk tugas tertentu. Contoh: Gems sebagai "Jurulatih Bahasa Melayu" atau "Pembantu Rancangan Pelajaran".</p></div>
+        </div>
+      </div>
+      <div class="prompt-examples">
+        <h3>💬 Cuba Prompt Ini</h3>
+        <div class="prompt-card" onclick="copyPrompt(this)">
+          <span class="audience-tag" style="color:var(--accent)">🎵 Untuk Semua</span>
+          <div class="prompt-text">Tulis lirik lagu pop Bahasa Melayu yang menarik tentang semangat belajar ilmu teknikal dan kejuruteraan untuk masa depan Malaysia.</div>
+          <button class="use-btn">Guna →</button>
+        </div>
+        <div class="prompt-card" onclick="copyPrompt(this)">
+          <span class="audience-tag" style="color:var(--accent)">🎮 Untuk Pelajar</span>
+          <div class="prompt-text">Buat kuiz permainan interaktif 5 soalan tentang kerjaya dalam bidang TVET. Setiap soalan ada 4 pilihan jawapan dan penjelasan.</div>
+          <button class="use-btn">Guna →</button>
+        </div>
+        <div class="prompt-card" onclick="copyPrompt(this)">
+          <span class="audience-tag" style="color:var(--accent)">📝 Untuk Pendidik</span>
+          <div class="prompt-text">Buat playbook interaktif untuk aktiviti kelas bertajuk "AI dalam Kerjaya Masa Depan" yang sesuai untuk pelajar kolej vokasional.</div>
+          <button class="use-btn">Guna →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canva Guide -->
+    <div id="guide-canva" class="guide-content">
+      <div class="guide-header" style="background:linear-gradient(135deg,#8b35c4,#6b21a8)">
+        <h2>🎨 Canva AI</h2>
+        <p>Platform reka bentuk yang kini dilengkapi AI — cipta poster, presentation, video, dan grafik dalam minit.</p>
+      </div>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent4)">1</div>
+          <div><h4>Pergi ke canva.com</h4><p>Daftar akaun percuma atau log masuk. Gunakan akaun sekolah/kolej untuk lebih banyak ciri percuma (Canva for Education).</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent4)">2</div>
+          <div><h4>Pilih jenis reka bentuk</h4><p>Klik "Cipta reka bentuk" dan pilih: Poster, Pembentangan, Infografik, Siaran Media Sosial, atau lain-lain.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent4)">3</div>
+          <div><h4>Guna Magic Design / AI</h4><p>Klik ikon ✨ untuk aktifkan ciri AI. Taip apa yang anda nak reka — AI akan janakan reka bentuk terus!</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent4)">4</div>
+          <div><h4>Edit & Muat Turun</h4><p>Ubah warna, font, gambar mengikut citarasa. Klik "Kongsi" → "Muat Turun" untuk simpan sebagai PNG, PDF, atau MP4.</p></div>
+        </div>
+      </div>
+      <div class="prompt-examples">
+        <h3>🎯 Idea Projek Canva AI</h3>
+        <div class="prompt-card">
+          <span class="audience-tag" style="color:var(--accent4)">🖼️ Poster</span>
+          <div class="prompt-text">Buat poster digital bertajuk "Kerjaya TVET: Pilihan Bijak" dengan warna biru dan kuning, gaya moden dan profesional.</div>
+        </div>
+        <div class="prompt-card">
+          <span class="audience-tag" style="color:var(--accent4)">📊 Infografik</span>
+          <div class="prompt-text">Buat infografik "5 Sebab Pilih TVET" dengan ikon menarik dan warna cerah untuk dikongsi di Instagram.</div>
+        </div>
+        <div class="prompt-card">
+          <span class="audience-tag" style="color:var(--accent4)">🎬 Video Pendek</span>
+          <div class="prompt-text">Gunakan ciri "Image to Video" Canva untuk animasikan poster anda menjadi video 15 saat untuk TikTok atau Reels.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NotebookLM Guide -->
+    <div id="guide-notebooklm" class="guide-content">
+      <div class="guide-header" style="background:linear-gradient(135deg,#1a4fa8,#0f3580)">
+        <h2>📓 NotebookLM</h2>
+        <p>Alat Google yang boleh menganalisis dokumen anda dan menghasilkan podcast, kuiz, mind map, dan ringkasan.</p>
+      </div>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent3)">1</div>
+          <div><h4>Pergi ke notebooklm.google.com</h4><p>Log masuk dengan akaun Google. NotebookLM 100% percuma untuk semua pengguna.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent3)">2</div>
+          <div><h4>Muat naik dokumen anda</h4><p>Klik "+ Tambah sumber" dan muat naik PDF, dokumen Word, atau tampal teks. Boleh tambah sehingga 50 sumber!</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent3)">3</div>
+          <div><h4>Jana Audio Overview (Podcast!)</h4><p>Klik "Jana" → "Audio Overview" — dua suara AI akan berbincang tentang dokumen anda dalam bahasa natural. Memukau!</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-badge" style="background:var(--accent3)">4</div>
+          <div><h4>Jana Kuiz, Garis Besar & Lebih</h4><p>Klik "Jana" untuk pilih output lain: Panduan Belajar, Soalan FAQ, Garis Besar, atau Mind Map daripada dokumen anda.</p></div>
+        </div>
+      </div>
+      <div class="prompt-examples">
+        <h3>📚 Idea Penggunaan NotebookLM</h3>
+        <div class="prompt-card">
+          <span class="audience-tag" style="color:var(--accent3)">👩‍🏫 Pendidik</span>
+          <div class="prompt-text">Muat naik sukatan pelajaran → Jana podcast overview untuk pelajar dengar semula bahan pelajaran dengan cara menyeronokkan.</div>
+        </div>
+        <div class="prompt-card">
+          <span class="audience-tag" style="color:var(--accent3)">🎓 Pelajar</span>
+          <div class="prompt-text">Muat naik nota peperiksaan → Jana set soalan kuiz + jawapan untuk latihan ulang kaji sebelum exam.</div>
+        </div>
+        <div class="prompt-card">
+          <span class="audience-tag" style="color:var(--accent3)">👩‍👦 Ibu Bapa</span>
+          <div class="prompt-text">Muat naik brosur kursus TVET → Tanya AI "Apa peluang kerjaya untuk kursus ini?" untuk faham lebih lanjut.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CUBA AI ===== -->
+  <div id="cuba" class="section">
+    <div class="cuba-intro">
+      <div style="font-size:36px; margin-bottom:8px;">⚡</div>
+      <h2>Cuba AI Sekarang!</h2>
+      <p>Tanya apa sahaja. AI akan balas dalam Bahasa Melayu.</p>
+    </div>
+
+    <p style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Saya seorang...</p>
+    <div class="persona-row">
+      <button class="persona-btn active" onclick="setPersona(this,'umum')">👤 Semua</button>
+      <button class="persona-btn" onclick="setPersona(this,'pelajar')">🎓 Pelajar</button>
+      <button class="persona-btn" onclick="setPersona(this,'pendidik')">👩‍🏫 Pendidik</button>
+      <button class="persona-btn" onclick="setPersona(this,'ibubapa')">👨‍👩‍👧 Ibu Bapa</button>
+      <button class="persona-btn" onclick="setPersona(this,'bakal')">🔍 Bakal Pelajar</button>
+    </div>
+
+    <div class="suggested-prompts">
+      <h4>💬 Cadangan Soalan</h4>
+      <div id="suggChips"></div>
+    </div>
+
+    <div class="chat-box">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg ai">
+          <span class="ai-label">✦ EduAI</span>
+          Hai! Saya EduAI, pembantu khas booth EduAiLab di MARA EduTech Expo 2026. Saya boleh bantu anda faham tentang alat AI seperti ChatGPT, Gemini, Canva AI dan NotebookLM. Atau tanya apa sahaja tentang kursus TVET, kerjaya, atau cara guna AI dalam pendidikan! 😊
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <textarea class="chat-input" id="chatInput" placeholder="Taip soalan anda di sini..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+    <div class="error-msg" id="errorMsg">⚠️ Ralat sambungan. Sila cuba lagi.</div>
+    <button class="clear-btn" onclick="clearChat()">🗑️ Kosongkan Perbualan</button>
+  </div>
+
+  <!-- ===== TENTANG ===== -->
+  <div id="tentang" class="section">
+    <div class="about-section">
+      <div class="expo-info">
+        <h3>📍 MARA EduTech Expo 2026</h3>
+        <div class="info-row"><span class="icon">🏛️</span><span>World Trade Centre (WTC) Kuala Lumpur</span></div>
+        <div class="info-row"><span class="icon">📅</span><span>1 – 5 Mei 2026</span></div>
+        <div class="info-row"><span class="icon">📌</span><span>Booth EduAiLab, Zon Gaming</span></div>
+        <div class="info-row"><span class="icon">🎯</span><span>Untuk pendidik, pelajar, ibu bapa & bakal pelajar TVET</span></div>
+      </div>
+
+      <div class="about-card">
+        <h3>🤖 Apa itu EduAiLab?</h3>
+        <p>EduAiLab adalah inisiatif untuk memperkenalkan penggunaan alat kecerdasan buatan (AI) dalam dunia pendidikan, khususnya untuk komuniti TVET di Malaysia. Kami percaya AI bukan pengganti manusia — ia adalah <strong>alat yang menguatkan kemahiran anda</strong>.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>🛠️ Alat AI Yang Kami Perkenalkan</h3>
+        <ul>
+          <li><strong>ChatGPT</strong> — Jana teks, nota, rancangan pengajaran</li>
+          <li><strong>Gemini</strong> — Kandungan kreatif, muzik, interaktif</li>
+          <li><strong>Canva AI</strong> — Reka bentuk visual, video, poster</li>
+          <li><strong>NotebookLM</strong> — PDF jadi podcast, kuiz, mind map</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>📱 Tentang App Ini</h3>
+        <p>Aplikasi panduan BYOD (Bring Your Own Device) ini dibina khas untuk peserta expo. Akses panduan langkah demi langkah dan cuba berinteraksi dengan AI terus di sini — tanpa perlu install apa-apa!</p>
+      </div>
+
+      <div class="about-card" style="background:var(--bg);">
+        <h3 style="color:var(--muted)">⚡ Dikuasakan oleh</h3>
+        <p style="color:var(--muted)">Aplikasi ini menggunakan teknologi Claude AI oleh Anthropic untuk fungsi soal jawab interaktif.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="showSection('home',null)">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Utama</span>
+  </button>
+  <button class="nav-item" id="nav-guide" onclick="showSection('guide',null)">
+    <span class="nav-icon">📖</span>
+    <span class="nav-label">Panduan</span>
+  </button>
+  <button class="nav-item" id="nav-cuba" onclick="showSection('cuba',null)">
+    <span class="nav-icon">⚡</span>
+    <span class="nav-label">Cuba AI</span>
+  </button>
+  <button class="nav-item" id="nav-tentang" onclick="showSection('tentang',null)">
+    <span class="nav-icon">ℹ️</span>
+    <span class="nav-label">Tentang</span>
+  </button>
+</nav>
+
+<script>
+// ---- STATE ----
+let currentPersona = 'umum';
+let chatHistory = [];
+let isLoading = false;
+
+const personaPrompts = {
+  umum: ["Apa itu AI dan bagaimana ia boleh membantu saya?", "Tunjukkan saya cara guna ChatGPT untuk buat nota.", "Apa perbezaan ChatGPT dan Gemini?", "Bagaimana AI boleh digunakan dalam pelajaran harian?"],
+  pelajar: ["Bantu saya buat resume ringkas untuk mohon kerja lepas habis TVET.", "Tunjukkan cara guna AI untuk ulang kaji peperiksaan.", "Apa kerjaya yang sesuai untuk graduan Kejuruteraan Elektrik?", "Buat 5 soalan latihan untuk subjek Matematik Kejuruteraan."],
+  pendidik: ["Buat rancangan pengajaran harian untuk topik kimpalan asas.", "Cadangkan aktiviti pembelajaran abad ke-21 untuk kelas vokasional.", "Bagaimana saya boleh guna NotebookLM untuk bantu pelajar saya?", "Jana soalan kuiz pelbagai pilihan untuk topik Elektronik Asas."],
+  ibubapa: ["Apa kelebihan anak saya masuk TVET berbanding universiti?", "Bagaimana AI boleh bantu anak saya dalam pelajaran?", "Apa peluang kerjaya selepas tamat kursus TVET di MARA?", "Adakah sijil TVET diiktiraf oleh majikan di Malaysia?"],
+  bakal: ["Kursus TVET apa yang ada permintaan tinggi di pasaran kerja 2025?", "Apa syarat kemasukan untuk kursus Teknologi Maklumat di kolej MARA?", "Berapa gaji permulaan graduan TVET di Malaysia?", "Boleh ke graduan TVET sambung belajar ke universiti?"]
+};
+
+const systemPrompt = `Anda adalah EduAI, pembantu booth EduAiLab di MARA EduTech Expo 2026 di WTC Kuala Lumpur. Expo berlangsung dari 1-5 Mei 2026. Anda menjawab dalam Bahasa Melayu sahaja, dengan nada mesra, ringkas dan mudah difahami oleh semua lapisan masyarakat — pelajar, pendidik, ibu bapa, dan bakal pelajar TVET.
+
+Kepakaran anda meliputi:
+- Alat AI: ChatGPT, Gemini, Canva AI, NotebookLM
+- Pendidikan TVET di Malaysia dan kolej-kolej MARA
+- Kerjaya dan peluang kerja dalam bidang teknikal dan vokasional
+- Cara menggunakan AI dalam pengajaran dan pembelajaran
+- Manfaat AI untuk pendidikan dan kehidupan seharian
+
+Panduan booth EduAiLab:
+- ChatGPT/Gemini: brainstorm, kajian, jana visual, muzik, custom GPT/Gems, game, playbook interaktif
+- Canva AI: aktiviti pelajar, reka bentuk, pengeditan AI (image-to-video, magic grab, remove background)
+- NotebookLM: kandungan teks → audio, video, slide deck, kuiz, mind map
+
+Jawapan anda mestilah:
+- Dalam Bahasa Melayu yang natural dan mudah faham
+- Tidak lebih dari 200 patah perkataan melainkan diminta lebih
+- Menggunakan emoji secara sederhana untuk mesra
+- Memberikan contoh praktikal dan konkrit
+- Menggalakkan peserta expo untuk mencuba alat AI sendiri`;
+
+// ---- SPLASH ----
+function hideSplash() {
+  document.getElementById('splash').classList.add('hide');
+}
+
+// ---- NAVIGATION ----
+function showSection(id, tabBtn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  if (tabBtn) tabBtn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goToGuide(tool) {
+  showSection('guide', null);
+  document.querySelectorAll('.tool-chip').forEach(c => c.classList.remove('active'));
+  const chips = document.querySelectorAll('.tool-chip');
+  const map = {chatgpt:0,gemini:1,canva:2,notebooklm:3};
+  if (map[tool] !== undefined) chips[map[tool]].classList.add('active');
+  showGuide(tool, null);
+}
+
+function showGuide(tool, chip) {
+  document.querySelectorAll('.guide-content').forEach(g => g.classList.remove('active'));
+  document.getElementById('guide-' + tool).classList.add('active');
+  if (chip) {
+    document.querySelectorAll('.tool-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+  }
+}
+
+// ---- PERSONA ----
+function setPersona(btn, persona) {
+  currentPersona = persona;
+  document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSuggestions();
+}
+
+function renderSuggestions() {
+  const container = document.getElementById('suggChips');
+  const prompts = personaPrompts[currentPersona] || personaPrompts.umum;
+  container.innerHTML = prompts.map(p =>
+    `<span class="sugg-chip" onclick="usePrompt(this)">${p}</span>`
+  ).join('');
+}
+
+function usePrompt(el) {
+  document.getElementById('chatInput').value = el.textContent;
+  autoResize(document.getElementById('chatInput'));
+  sendMessage();
+}
+
+// ---- CHAT ----
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+function appendMsg(role, text) {
+  const box = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  if (role === 'ai') {
+    div.innerHTML = `<span class="ai-label">✦ EduAI</span>${escapeHtml(text).replace(/\n/g,'<br>')}`;
+  } else {
+    div.textContent = text;
+  }
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+function appendTyping() {
+  const box = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ai';
+  div.id = 'typingIndicator';
+  div.innerHTML = `<span class="ai-label">✦ EduAI</span><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+async function sendMessage() {
+  if (isLoading) return;
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+  document.getElementById('errorMsg').classList.remove('show');
+  input.value = '';
+  input.style.height = 'auto';
+
+  appendMsg('user', text);
+  chatHistory.push({ role: 'user', content: text });
+  appendTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: chatHistory
+      })
+    });
+
+    const data = await res.json();
+    removeTyping();
+
+    if (data.content && data.content[0]) {
+      const reply = data.content[0].text;
+      chatHistory.push({ role: 'assistant', content: reply });
+      appendMsg('ai', reply);
+    } else {
+      throw new Error('Empty response');
+    }
+  } catch (e) {
+    removeTyping();
+    document.getElementById('errorMsg').classList.add('show');
+    chatHistory.pop();
+  }
+
+  isLoading = false;
+  document.getElementById('sendBtn').disabled = false;
+}
+
+function clearChat() {
+  chatHistory = [];
+  const box = document.getElementById('chatMessages');
+  box.innerHTML = `<div class="msg ai"><span class="ai-label">✦ EduAI</span>Perbualan telah dikosongkan. Tanya saya apa sahaja tentang AI dan TVET! 😊</div>`;
+}
+
+// ---- COPY PROMPT ----
+function copyPrompt(card) {
+  const text = card.querySelector('.prompt-text').textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = card.querySelector('.use-btn');
+    if (btn) { btn.textContent = '✓ Disalin!'; setTimeout(() => btn.textContent = 'Guna →', 2000); }
+  }).catch(() => {});
+}
+
+// ---- INIT ----
+renderSuggestions();
+</script>
+</body>
+</html>
